@@ -87,3 +87,11 @@ the one thing blocking is your approval of the pre-registration.**
 - CRTS outage: Graham (111) is the largest forecast sample. If CRTS does not return before
   ~29 Nov, options are in the report (pre-register Charisi only plus a dated amendment for
   Graham before DR4; or use PTF/iPTF for Graham objects as a deviation).
+
+## Handover note (29 Nov 2026, written before the chat session was cleared)
+
+This project is PAUSED. Its pilot agent was stopped abruptly on 28 Nov at about 23:40, in the middle of a step, to save usage. A new session must start a fresh pilot from this file.
+- Uncommitted changes in the working tree may be half-finished. Run `git status` and `git diff` and judge each change before building on it.
+- Background computations started earlier may have finished or died; check their logs and outputs before rerunning anything.
+- Standing rules: quality over speed; no pre-registration or amendment is committed or pushed without the user's OK; no emails sent; no GPU rented by an agent; commit and push normal work on `research-plan`.
+- URGENT: Gaia DR4 is released on 2 Dec 2026 at about 12:00 CET. The pre-registration in `preregistration/` is assembled but NOT committed; it needs the user's OK on `notes/prereg_summary.md` first (the pilot was rewriting that summary when it was stopped, so check it is complete).
