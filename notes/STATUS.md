@@ -1,4 +1,24 @@
-# STATUS — 2026-11-24 ~19:15 UTC — STOP POINT REACHED (awaiting approval of preregistration/)
+# STATUS — 7 Dec 2026 — pre-registration committed; DR4 download running
+
+## Where this project is (7 Dec 2026, plain language)
+
+- **Pre-registration:** committed and pushed on 6 Dec 2026 as `8bda248d4e9a20c05f7fa66145cb09b0e62975a6`
+  (tag `prereg-v1`, on `main`), four days after the DR4 release and before any DR4 access. The frozen
+  parameters, predictions and code were public from 28 Nov (commit `c5e8378`). The paper states this
+  timing in its abstract and in Section 2.
+- **Running:** `scripts/dr4_fetch.sh` (log `results/logs/dr4_fetch.log`). It waits for the Gaia
+  archive (overloaded in release week, HTTP 503), reruns the frozen `src/gaia_xmatch.py` until no
+  query fails, then reruns the frozen `src/gaia_epochs.py` until a pass adds no file. It scores nothing.
+  Restart: `nohup caffeinate -i sh scripts/dr4_fetch.sh > results/logs/dr4_fetch.log 2>&1 &`
+- **Next:** check DR4 table and column names against `src/gaia.clean_dr4_epochs` (any mapping goes
+  into a dated amendment BEFORE scoring); run the commands in `notes/prereg_commit_commands.md`;
+  fill in Results and Discussion; commit and merge `research-plan` into `main`.
+- **Still forbidden** until the primary analysis is complete: DR3 epoch photometry and `vari_*`
+  tables for any candidate.
+
+---
+
+# (older) STATUS — 2026-11-24 ~19:15 UTC — STOP POINT REACHED (awaiting approval of preregistration/)
 
 ## Where this project is (28 Nov 2026, plain language)
 

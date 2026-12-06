@@ -4,7 +4,7 @@ A pre-registered blind test: do published binary-black-hole ephemerides for peri
 
 📄 **Read the research proposal:** [PROPOSAL.md](PROPOSAL.md) · **Tasks:** [TASKS.md](TASKS.md)
 
-⏰ Pre-registration must be committed before Gaia DR4 is released (2 Dec 2026).
+Pre-registration: commit `8bda248` (tag `prereg-v1`), made on 6 Dec 2026, four days after the Gaia DR4 release (2 Dec 2026) and before any DR4 access. The frozen predictions and code were public from 28 Nov 2026 (commit `c5e8378`).
 
 ## Plan
 
