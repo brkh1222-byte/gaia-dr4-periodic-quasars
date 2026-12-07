@@ -59,3 +59,23 @@ ESA: the Gaia archive is down from 25 Nov 12:00 CET until the DR4 release (2 Dec
 DR3 mean G for all candidates was cached on 24 Nov (data/raw/dr3_mean_g.csv). Release-day
 scripts were tested against DR3 on 24 Nov: cross-match 179/179; epoch download + cleaning on
 non-candidate control stars (data_structure must be DATAMODEL_STANDARD; INDIVIDUAL is deprecated).
+
+## 2026-12-07 — Pre-registration timing, amendment 1, and a cross-match bug (operational)
+1. **Timing.** The pre-registration was committed on 6 Dec 2026 (`8bda248`), four days after the
+   DR4 release and before any DR4 access. The paper states this in the abstract and Section 2.
+2. **Amendment 1** (`preregistration/amendment_2026-12-07.md`, commit `3bcddc7`, approved by the
+   researcher on 7 Dec): DR4 column mapping, the rule for rejected transits, the DPAC error
+   renormalisation as primary with published errors as an added sensitivity analysis. Decided
+   from the DR4 documentation and one non-candidate star, before any candidate epoch file existed.
+3. **Bug in the frozen `src/gaia_xmatch.py`, found before any epoch download.** When any
+   candidate row has no source id (`query_failed` or `no_source`), pandas stores the 19-digit
+   `dr4_source_id` column as float64 and the ids are silently rounded (the same happens when
+   `src/gaia_epochs.py` reads a file with an empty id). The DR3 test on 24 Nov did not show it
+   because all 179 rows had an id. With rounded ids the epoch download would have returned
+   nothing, or another source.
+   **Fix (operational; no analytic choice):** `scripts/dr4_xmatch.py` sends the identical query
+   per candidate, is resumable, keeps ids as exact integers, and writes `data/gaia_ids.csv` with
+   the `ok` rows only (the frozen epoch script filters on `ok` anyway) plus
+   `data/gaia_ids_all.csv` with every candidate. `src/` is unchanged. This replaces the
+   pass-merging described in amendment 1, section B2, which was never used. Every downloaded
+   epoch file is also checked to carry the requested `source_id`.
