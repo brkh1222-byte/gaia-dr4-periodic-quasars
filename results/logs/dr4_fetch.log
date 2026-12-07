@@ -1,0 +1,43 @@
+Mon Dec  7 04:13:39 +08 2026 archive accepts queries
+status
+ok              187
+query_failed      6
+Name: count, dtype: int64
+Mon Dec  7 06:20:32 +08 2026 cross-match has failed queries; retrying in 10 min
+Mon Dec  7 06:30:39 +08 2026 archive accepts queries
+status
+ok              188
+query_failed      5
+Name: count, dtype: int64
+Mon Dec  7 08:46:17 +08 2026 cross-match has failed queries; retrying in 10 min
+Mon Dec  7 08:56:18 +08 2026 archive not ready: ; color: black; }h2 { font-weight: bold; font-variant: small-caps; text-decoration: underline; font-size: 1.5em; color: #4A4A4A; }ul, ol { margin-left: 2em; mar
+Mon Dec  7 09:06:34 +08 2026 archive accepts queries
+status
+ok              192
+query_failed      1
+Name: count, dtype: int64
+Mon Dec  7 10:34:00 +08 2026 cross-match has failed queries; retrying in 10 min
+Mon Dec  7 10:44:21 +08 2026 archive accepts queries
+status
+ok              190
+query_failed      3
+Name: count, dtype: int64
+Mon Dec  7 12:30:41 +08 2026 cross-match has failed queries; retrying in 10 min
+Mon Dec  7 12:40:42 +08 2026 archive not ready: ; color: black; }h2 { font-weight: bold; font-variant: small-caps; text-decoration: underline; font-size: 1.5em; color: #4A4A4A; }ul, ol { margin-left: 2em; mar
+Mon Dec  7 12:50:43 +08 2026 archive not ready: ; color: black; }h2 { font-weight: bold; font-variant: small-caps; text-decoration: underline; font-size: 1.5em; color: #4A4A4A; }ul, ol { margin-left: 2em; mar
+Mon Dec  7 14:24:48 +08 2026 archive not ready: 
+Mon Dec  7 14:35:02 +08 2026 archive accepts queries
+sweep 1: 193 candidates to query
+sweep 2: 35 candidates to query
+sweep 3: 3 candidates to query
+sweep 4: 0 candidates to query
+{'ok': 193}
+cross-match complete; ids verified as exact integers
+Mon Dec  7 18:28:28 +08 2026 cross-match complete
+sweep 1: 0 candidates to query
+{'ok': 193}
+cross-match complete; ids verified as exact integers
+Tue Dec  8 04:19:20 +08 2026 cross-match complete
+Tue Dec  8 05:27:21 +08 2026 epoch pass 1 ended: 184 of 193 files
+Tue Dec  8 05:33:22 +08 2026 epoch pass 2 ended: 193 of 193 files
+Tue Dec  8 05:33:22 +08 2026 epoch download complete: 193 files

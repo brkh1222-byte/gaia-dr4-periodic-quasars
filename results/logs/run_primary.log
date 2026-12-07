@@ -1,0 +1,25 @@
+sample       status
+Charisi2016  scored    33
+Graham2015   scored    34
+dtype: int64
+{
+ "H1": {
+  "n_testable": 61,
+  "k": 4,
+  "rate": 0.05957573753777266,
+  "expected": 3.6341199898041325,
+  "p_binom": 0.4961246473669133,
+  "reject_H0": false
+ },
+ "H2": {
+  "n_lnB_gt3": 1,
+  "n_bh": 0,
+  "survivors": [],
+  "ephemeris_specific": [],
+  "h4": {}
+ },
+ "H3": {
+  "f_median": 0.04525878462664865,
+  "f_upper95": 0.11382235673987179
+ }
+}
