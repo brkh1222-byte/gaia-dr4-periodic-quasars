@@ -1,20 +1,23 @@
-# STATUS — 7 Dec 2026 — pre-registration committed; DR4 download running
+# STATUS — 8 Dec 2026 — DR4 analysis done; paper draft complete, awaiting the researcher's read
 
-## Where this project is (7 Dec 2026, plain language)
+## Where this project is (8 Dec 2026, plain language)
 
-- **Pre-registration:** committed and pushed on 6 Dec 2026 as `8bda248d4e9a20c05f7fa66145cb09b0e62975a6`
-  (tag `prereg-v1`, on `main`), four days after the DR4 release and before any DR4 access. The frozen
-  parameters, predictions and code were public from 28 Nov (commit `c5e8378`). The paper states this
-  timing in its abstract and in Section 2.
-- **Running:** `scripts/dr4_fetch.sh` (log `results/logs/dr4_fetch.log`). It waits for the Gaia
-  archive (overloaded in release week, HTTP 503), reruns the frozen `src/gaia_xmatch.py` until no
-  query fails, then reruns the frozen `src/gaia_epochs.py` until a pass adds no file. It scores nothing.
-  Restart: `nohup caffeinate -i sh scripts/dr4_fetch.sh > results/logs/dr4_fetch.log 2>&1 &`
-- **Next:** check DR4 table and column names against `src/gaia.clean_dr4_epochs` (any mapping goes
-  into a dated amendment BEFORE scoring); run the commands in `notes/prereg_commit_commands.md`;
-  fill in Results and Discussion; commit and merge `research-plan` into `main`.
-- **Still forbidden** until the primary analysis is complete: DR3 epoch photometry and `vari_*`
-  tables for any candidate.
+- **Result (primary, pre-registered):** 4 of 61 testable candidates have p < 0.05; 3.6 expected by
+  chance (binomial p = 0.50). H0 not rejected. No individual survivor. At most 11% of testable
+  candidates (95%) have an ephemeris that carries into DR4. All six sensitivity analyses agree.
+- **Secondary:** gap group 1 of 10 (0.6 expected). PTF-conditioned Graham group 12 of 36, but the
+  excess stays when periods are shuffled (exploratory control, 11 of 34) and the two survivors
+  fail the phase test, so it reflects the red-noise model on short PTF baselines, not the periods.
+- **Record:** pre-registration `8bda248` (6 Dec, four days after release, before any DR4 access);
+  amendment 1 `3bcddc7` (DR4 format, before any candidate epoch file); results `4dba1c0`, merged
+  into `main`. Operational fixes (exact source ids, resumable cross-match, download watchdog) are
+  in `notes/decisions.md`.
+- **Paper:** `paper/main.tex` has all sections; compile with `tectonic -X compile main.tex`.
+- **Needs the researcher:** read the draft; authorship and AI-use statement (placeholders);
+  mentor's read; venue (RNAAS was the plan; the draft may now be too long for it).
+- **Possible follow-ups (not started):** null calibration with a steeper spectrum for the
+  PTF-conditioned group; retry the CRTS service for the Graham objects without CRTS data.
+- DR3 epoch photometry and `vari_*` tables for candidates are no longer forbidden (primary done).
 
 ---
 
