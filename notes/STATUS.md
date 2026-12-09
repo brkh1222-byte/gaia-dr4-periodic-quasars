@@ -15,8 +15,13 @@
 - **Paper:** `paper/main.tex` has all sections; compile with `tectonic -X compile main.tex`.
 - **Needs the researcher:** read the draft; authorship and AI-use statement (placeholders);
   mentor's read; venue (RNAAS was the plan; the draft may now be too long for it).
-- **Possible follow-ups (not started):** null calibration with a steeper spectrum for the
-  PTF-conditioned group; retry the CRTS service for the Graham objects without CRTS data.
+- **Exploratory follow-up on the PTF-conditioned excess (9 Dec, all labelled exploratory):**
+  null rate for that group is 0.063 (DRW), 0.093 (steeper spectrum, `results/null_sim_dho_alt.csv`),
+  0.073-0.077 (true tau 3-10x longer, `results/exploratory/null_long_tau_*`), against 0.33 observed:
+  red noise alone does not reproduce it. Direct test (`results/exploratory/crts_group_on_ptf/`): the
+  15 CRTS-conditioned Graham objects that also have PTF data give 0 of 15 at p < 0.05 on CRTS and
+  4 of 15 on PTF alone. So the excess comes from conditioning on sparse PTF data; mechanism open.
+- **Possible follow-up (not started):** retry the CRTS service for the Graham objects without CRTS data.
 - DR3 epoch photometry and `vari_*` tables for candidates are no longer forbidden (primary done).
 
 ---

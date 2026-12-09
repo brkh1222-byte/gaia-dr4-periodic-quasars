@@ -187,8 +187,11 @@ calibration for this group gave a null rate of 0.063), and two have $\ln B>3$ an
 (G15\_035 and G15\_037). Neither depends on its published phase: $\ln B$ at the published phase
 exceeds only 79\% and 80\% of phase-shifted values (H4 requires 95\%). In an exploratory control
 that was not pre-registered, we shuffled the periods within this group; the excess remained
-(11 of 34 testable, $p=3\times10^{-6}$). The excess is therefore not evidence for the published
-periods. The pooled test of the forecast and PTF-conditioned groups, a registered secondary
+(11 of 34 testable, $p=3\times10^{-6}$). In a second exploratory test we took the 15 CRTS-conditioned
+Graham candidates that also have PTF data and scored them again as if CRTS were unavailable.
+Conditioned on CRTS, none of the 15 has $p<0.05$; conditioned on PTF alone (median 17 nights),
+4 of the same 15 do. The excess is therefore produced by conditioning on sparse PTF data and is
+not evidence for the published periods. The pooled test of the forecast and PTF-conditioned groups, a registered secondary
 analysis, gives 16 of 97 ($p=2\times10^{-4}$) and is driven entirely by this group.
 
 \begin{figure}
@@ -213,14 +216,20 @@ A small true fraction is what the gravitational-wave background requires, since 
 candidate numbers would overproduce it \citep{Sesana2018, NANOGrav2023}.
 
 \textit{The PTF-conditioned Graham group.} The excess in this secondary group does not depend on
-the published periods or phases, so we attribute it to the null model, not to binaries. These
-objects are conditioned on a median of 36 PTF nights spanning 4.3\,yr, shorter than their
-published periods (median 4.6\,yr). A damped random walk fitted to so short a baseline
-underestimates slow variability \citep{Vaughan2016}; a sinusoid with a period near the length of
-the test window and a free amplitude scale then absorbs the slow trend that the random walk
-cannot. The forecast group, conditioned on about 6\,yr of CRTS or PTF data with shorter periods,
-shows no such excess in the same control. We report this as a caution for forward tests: a
-calibrated null rate is only as good as the red-noise model fitted to the discovery data.
+the published periods or phases, and it appears in objects of the forecast group as soon as
+their CRTS data are replaced by PTF data, so we attribute it to the test and not to binaries.
+These objects are conditioned on a median of 36 PTF nights spanning 4.3\,yr, less than one
+published period (median 4.6\,yr), so the forecast sinusoid is poorly constrained and can
+absorb any slow trend in the DR4 data that the fitted random walk does not predict.
+We could not reproduce the size of the excess with red noise alone. The end-to-end null
+simulation for this group gives a rate of $p<0.05$ of 0.063 for a damped random walk
+(pre-release), 0.093 for a steeper spectrum, and 0.073 to 0.077 when the true damping time is
+3 to 10 times longer than the fitted one (the last two are exploratory), against 0.33
+observed. Whatever produces the excess is therefore not captured by these red-noise models
+\citep[see also][]{Vaughan2016}; it could lie in the quasars' variability or in the PTF
+photometry. We report it as a caution for forward tests: a calibrated null rate is only as
+good as the model of the discovery data, and a test conditioned on less than one cycle of
+data should not be read as a test of the period.
 
 \textit{Limitations.} (i) The pre-registration text was committed four days after the DR4
 release (Section~2). (ii) The test assumes a strictly periodic sinusoid, whereas binary
