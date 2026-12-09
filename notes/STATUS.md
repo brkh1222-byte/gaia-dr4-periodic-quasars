@@ -12,7 +12,15 @@
   amendment 1 `3bcddc7` (DR4 format, before any candidate epoch file); results `4dba1c0`, merged
   into `main`. Operational fixes (exact source ids, resumable cross-match, download watchdog) are
   in `notes/decisions.md`.
-- **Paper:** `paper/main.tex` has all sections; compile with `tectonic -X compile main.tex`.
+- **Paper (9 Dec):** `paper/main.tex` is now the full-length version (two-column AASTeX, 6 pages):
+  DR4/amendment paragraph, Table 1 with all analyses, Conclusions, data statement, Gaia DR4
+  reference. An independent check matched every number to the result files and its wording
+  points were applied (scope of the primary sample in abstract and conclusions; the PTF-group
+  excess described as unexplained, not as a demonstrated artefact; power comparison corrected;
+  ln B at 0.9P/1.1P reported; cross-match script replacement stated). Compile with
+  `tectonic -X compile main.tex`. Copy for the researcher: `~/Desktop/gaia-dr4-periodic-quasars-paper.pdf`.
+  Author block and the "Use of AI tools" paragraph were filled in by Claude (author block copied
+  from the blazar paper) and are NOT yet confirmed by the researcher.
 - **Needs the researcher:** read the draft; authorship and AI-use statement (placeholders);
   mentor's read; venue (RNAAS was the plan; the draft may now be too long for it).
 - **Exploratory follow-up on the PTF-conditioned excess (9 Dec, all labelled exploratory):**

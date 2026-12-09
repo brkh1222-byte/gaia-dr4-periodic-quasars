@@ -1,12 +1,7 @@
-% RNAAS research note, AASTeX. Draft written by Claude (AI) for the researcher to review
-% and edit. Results are placeholders until the pre-registered analysis has been run on
-% Gaia DR4 (released 2 Dec 2026). Word limit: 1500 words incl. title, captions, references.
-% LENGTH (28 Nov): ~1500 words of text plus ~400 of references, i.e. ~400 over the RNAAS limit.
-% Either trim (Data and Method are the longest) or submit as a short Letter instead: the
-% researcher's choice.
-% NOTE: the class/option below must be checked against the current AASTeX release
-% (AASTeX v7 is preferred by the AAS; the RNAAS option is documented for v6.3.1).
-\documentclass[RNAAS]{aastex631}
+% Full-length version (AASTeX). Drafted by Claude (AI) for the researcher to review and edit.
+% Numbers in Results come from paper/results_macros.tex (paper/fill_results.py results/dr4) and
+% from the result files named in notes/STATUS.md.
+\documentclass[twocolumn]{aastex631}
 
 \usepackage{amsmath}
 
@@ -25,7 +20,9 @@
 
 \title{A Pre-registered Test of Published Periodic-Quasar Ephemerides with Gaia DR4 Epoch Photometry}
 
-\author{[AUTHORS --- TBD]}
+% Author block as set by the author for the companion papers (2026-11-30); confirm before submission.
+\author{Berkh Jadamba}
+\affiliation{Independent researcher}
 
 \begin{abstract}
 Several hundred quasars have been proposed as sub-parsec supermassive black hole binaries
@@ -37,11 +34,16 @@ obtained after each catalogue was published better than a damped random walk con
 on the same data. The frozen parameters, predictions and analysis code were public before the DR4 release;
 the pre-registration text with the scoring rule and decision thresholds was committed four
 days after it, before any DR4 data were accessed (commit \prereghash).
-Of \RNtest\ testable candidates, \RHoneK\ are predicted better by their sinusoid at $p<0.05$,
-where \RHoneExpected\ are expected from red noise alone (binomial $p=\RHoneP$). No candidate
-passes the pre-registered criterion for an individual detection. The fraction of testable
-candidates whose published ephemeris predicts DR4 is below \RFupper\ at 95\% credibility.
-As a group, the published periods of these candidates did not persist into Gaia DR4.
+The primary sample is the 67 candidates that could be conditioned on their discovery survey
+(34 of the 111 CRTS candidates and all 33 PTF candidates). Of its \RNtest\ testable
+candidates, \RHoneK\ are predicted better by their sinusoid at $p<0.05$, where \RHoneExpected\
+are expected from red noise alone (binomial probability 0.50), and none passes the
+pre-registered criterion for an individual detection. The fraction of testable candidates whose
+published ephemeris predicts DR4 is below \RFupper\ at 95\% credibility. A secondary group of
+41 CRTS candidates, conditioned on PTF data because their CRTS light curves were unavailable,
+shows an excess (12 of 36), but the excess remains when the periods are shuffled, so it does not
+support the published periods. As a group, the published periods of the primary sample did not
+persist into Gaia DR4.
 \end{abstract}
 
 \section{Introduction}
@@ -60,35 +62,42 @@ data \citep{ElBadry2026}, and a blind search of Gaia DR3 AGN found no reliable p
 source \citep{Huijse2026}.
 
 The cleanest test of a claimed period is whether it predicts data that played no part in
-finding it. Gaia DR4 publishes epoch photometry for all sources from 2014 July 25 to 2020
+finding it. Gaia DR4 \citep{GaiaDR4} publishes epoch photometry for all sources from 2014 July 25 to 2020
 January 20, which fills the gap between CRTS (to $\sim$2013) and ZTF (from 2018). For the
 CRTS and PTF candidates, the DR4 epochs after each paper's submission are genuinely new.
 We fixed every prediction before DR4 was released and every decision rule before accessing
 any DR4 data, so that the analysis could not be tuned to the outcome (the timing is given in
-Section~2). A pre-registered forward test of the ZTF candidates of
-\citet{Chen2024} on later ZTF data was posted while this work was in preparation \citep{Wu2026};
-ours is the first test against Gaia and of the CRTS and PTF samples.
+Section~\ref{sec:prereg}). A pre-registered forward test of the 86 ZTF candidates of
+\citet{Chen2024} on later ZTF data was posted while this work was in preparation \citep{Wu2026}.
+To our knowledge, ours is the first forward test of the CRTS and PTF samples with predictions
+fixed in advance, and the first test of periodic-quasar candidates against Gaia DR4.
 
-\section{Pre-registration and data}
+\section{Pre-registration and data}\label{sec:prereg}
 
 The pre-registration (repository commit \prereghash) contains
 the candidate list with the source of every value, the analysis code (commit \codehash),
 the frozen model parameters and predictions for every candidate, the scoring rule and the
-decision thresholds. Any later deviation is reported as a dated amendment.
+decision thresholds. Deviations are reported in a dated amendment (below) and in the
+repository's decision log.
 
 \textit{Timing.} Gaia DR4 was released on 2026 December 2. The frozen parameters and
-predictions, the analysis code and a one-page summary of the design choices were pushed to
-the public repository on 2026 November 28. The pre-registration document itself was
+predictions, the analysis code and a one-page summary of the design were pushed to
+the public repository on 2026 November 28. That summary already stated the H1 rule with its
+null rate, the testability rule and the thresholds for individual candidates. The pre-registration document itself was
 committed on 2026 December 6, four days after the release; the frozen files in it are
 byte-identical to those of November 28 (checksums are in the repository). No DR4 data were
 downloaded or inspected by anyone working on this project before that commit. Readers
-should weigh the result with this in mind: the predictions demonstrably predate the
-release, while the written decision rules predate our data access but not the release.
+should weigh the result with this in mind: the predictions and the main decision rules
+predate the release, while the full pre-registration text predates our data access but not
+the release.
 
-\textit{Candidates.} The primary (forecast) sample comprises the \NGr\ CRTS candidates of
-\citet{Graham2015} and the \NC\ PTF candidates of \citet{Charisi2016}. A secondary sample,
-the 36 strong and 221 weaker candidates of \citet{Foustoul2025}, is tested in the gap
-between their CRTS and ZTF data. The PS1 candidates of \citet{Liu2019} (discovery light
+\textit{Candidates.} The source catalogues of the primary test are the \NGr\ CRTS candidates of
+\citet{Graham2015} and the \NC\ PTF candidates of \citet{Charisi2016}. The primary (forecast)
+sample is the \Ncand\ of these that could be conditioned on their discovery survey (see Data
+below). A secondary sample,
+the 36 strong and 221 weaker candidates of \citet{Foustoul2025}, is tested on the DR4 epochs
+that fall between the end of CRTS and the start of ZTF (the ``gap'' group), conditioned on the
+ZTF $g$ data and, for 12 objects, on CRTS as well. The PS1 candidates of \citet{Liu2019} (discovery light
 curves not public) and the three ZTF candidates of \citet{Chen2024} (extended-baseline
 periods not tabulated) are listed but not scored.
 
@@ -96,7 +105,7 @@ periods not tabulated) are listed but not scored.
 \citet{Graham2015} and \citet{Charisi2016} gave no period uncertainties. We therefore
 freeze each published period exactly as printed, and derive the phase and amplitude only
 from discovery data obtained before the paper's arXiv v1 submission date (the GP posterior
-described below). These values were frozen before any DR4 data existed. The test is thus a
+described below). These values were frozen before DR4 was released. The test is thus a
 test of the published period together with the phase implied by the discovery data.
 
 \textit{Data.} Discovery light curves are CRTS (Catalina Sky Survey photometry from the
@@ -104,12 +113,33 @@ Catalina Surveys data release; unfiltered, V-calibrated) for the Graham sample a
 Mould-$R$ \citep[IRSA;][]{Law2009} for the Charisi sample, binned by night. The CRTS service was
 intermittent in November 2026; Graham candidates whose CRTS light curve could not be retrieved
 before the freeze are conditioned on PTF/iPTF data before the cutoff instead and reported
-separately (41 objects; 36 more have neither). For each candidate, the Gaia test epochs are the DR4 G-band
+separately (41 objects; 31 more have neither and 5 have fewer than ten discovery nights, and
+are not scored). Of the \NF\ Foustoul candidates, 85 are scored; 158 lack the CRTS light curve
+that Foustoul et al.\ used and 14 fail the magnitude cut. For each candidate, the Gaia test epochs are the DR4 G-band
 field-of-view transits after the arXiv v1 date of the source paper (2015 July 27 and 2016
 April 4), binned into visits of $\leq$1\,d. Candidates must have Gaia DR3 mean $G<20.7$.
 Nobody on the project inspected Gaia DR3 epoch photometry, which covers the first 34
-months of the DR4 window for some AGN; a robustness test uses only DR4 epochs after 2017
-May 28.
+months of the DR4 window for some AGN, before the primary analysis was complete; a robustness
+test uses only DR4 epochs after 2017 May 28.
+
+\textit{Gaia DR4 data and Amendment 1.} All 193 candidates with frozen predictions (67 forecast,
+41 PTF-conditioned, 85 gap) have a DR4 source within 1\arcsec\ of the position used for the
+candidate (largest separation 0\farcs20; one object, G15\_103, has a second source at
+0\farcs62, and the nearer one is used), and all have epoch photometry. The frozen cross-match
+script was found to round the 19-digit source identifiers when any query in a pass failed; we
+replaced it before any epoch file was downloaded with a script that sends the same query and
+keeps the identifiers exact (decision log, 2026 December 7). The pre-registration assumed the
+DR3 format of the epoch photometry and stated that any difference would be mapped to the
+closest equivalent in an amendment before scoring. Amendment~1 (commit \texttt{3bcddc7}, 2026
+December 7) was written from the DR4 documentation and the epoch file of one star that is not
+a candidate, and committed before the epoch photometry of any candidate was downloaded. It
+records three points. (i) The DR4 columns for time, flux and flux error are renamed; their
+definitions are unchanged. (ii) DR4 has no per-transit rejection flags, so we drop only
+transits without a usable G flux (23 of 17,155). (iii) The DR4 known-issues
+page\footnote{\url{https://www.cosmos.esa.int/web/gaia/dr4-known-issues}, published on
+release day.} states that the epoch flux errors need a renormalisation and DPAC provides the
+coefficients; we add them in quadrature (a median increase of 12\% for our sources) and
+repeat the analysis with the errors as published as an added sensitivity analysis.
 
 \section{Method}
 
@@ -154,103 +184,182 @@ $H_0$ when the data were drawn from model D and rejected it when they were drawn
 
 \section{Results}
 
-% Numbers below come from paper/results_macros.tex, written by paper/fill_results.py from
-% results/dr4/ after the pre-registered analysis has run. Until then the file holds MOCK values
-% from the dress rehearsal and this section must not be read as a result.
-Of the \Ncand\ scored forecast candidates, \RNscored\ have a DR4 counterpart with at least five
+All \Ncand\ forecast candidates have a DR4 counterpart with at least five
 visits in the test window (median \RMedianVisits\ visits), and \RNtest\ are testable. Among
 these, \RHoneK\ have $p<0.05$, where \RHoneExpected\ are expected under red noise at rate
-\RHoneRate. The binomial probability is \RHoneP, so the population shows \RHoneVerdict\ (H1). The
-median $\ln B$ of testable candidates is \RMedianLnB\ (Figure~\ref{fig:lnb}, left), and 35 of
+\RHoneRate. The binomial probability of at least that many is 0.50, so the population shows \RHoneVerdict\ (H1). The
+median $\ln B$ of testable candidates is $\RMedianLnB$ (Figure~\ref{fig:lnb}, left), and 35 of
 the 61 have $\ln B<-3$: for most candidates the damped random walk alone predicts DR4 better
 than the damped random walk plus the published sinusoid.
-\RNlnBthree\ candidate has $\ln B>3$ (C16\_002: $\ln B=5.5$, $p=0.001$, $q=0.061$); none
-survives the false-discovery cut (H2), so H4 does not apply.
+One candidate has $\ln B>3$ (C16\_002: $\ln B=5.5$, $p=0.001$, $q=0.061$); none
+survives the false-discovery cut (H2), so H4 does not apply. All four candidates with $p<0.05$
+belong to the PTF sample (4 of 31 testable; binomial probability 0.11); none of the 30 testable
+CRTS-conditioned candidates has $p<0.05$.
 The fraction of testable candidates whose ephemeris is truly predictive is $f<\RFupper$ at 95\%
 credibility (posterior median \RFmedian; Figure~\ref{fig:lnb}, right).
 
-\textit{Controls and sensitivity analyses.} With the periods shuffled among candidates, 5 of 41
-testable candidates have $p<0.05$ (2.4 expected; binomial $p=0.10$). In that control C16\_002
-reaches $\ln B=12.7$ with a period of 292.6\,d that is not its own (443.1\,d), so its DR4 light
-curve favours a sinusoid over the random walk but not specifically the published one.
+\textit{Controls and sensitivity analyses.} Table~\ref{tab:runs} lists every analysis. With the periods shuffled among candidates, 5 of 41
+testable candidates have $p<0.05$ (2.4 expected; binomial probability 0.10). The
+pre-registration expected this count to fall to the chance level; it did not fall below the
+primary count. In that control C16\_002
+reaches $\ln B=12.7$ ($q=0.04$) with a period of 292.6\,d that is not its own (443.1\,d), so its
+DR4 light curve favours a sinusoid over the random walk but not specifically the published one.
 Sinusoids injected at the real DR4 epochs are recovered at $p<0.05$ in 91\% (PTF sample) and
-77\% (CRTS sample) of draws (medians); the mock cadence used before release gave 91\% and 86\%.
-The count with $p<0.05$ is 4 of 48 for epochs after the end of DR3 ($p=0.32$), 4 of 62 for
-unbinned transits (0.51), 6 of 59 with the period marginalised (0.14), 4 of 59 with the wider
-amplitude prior (0.47), and 4 of 62 with the flux errors as published (0.51; Amendment~1). The
-95\% upper limit on $f$ ranges from 0.08 to 0.14 across these analyses. None rejects H0.
+77\% (CRTS-conditioned sample) of draws (medians); the mock cadence used before release gave
+91\% and 76\% for the same objects.
+The count with $p<0.05$ is 4 of 48 for epochs after the end of DR3 (binomial probability 0.32),
+4 of 62 for unbinned transits (0.51), 6 of 59 with the period marginalised (0.14), 4 of 59 with
+the wider amplitude prior (0.47), and 4 of 62 with the flux errors as published (0.51;
+Amendment~1). The
+95\% upper limit on $f$ ranges from 0.08 to 0.14 across these analyses. None rejects $H_0$.
 
 \textit{Secondary groups.} In the gap group \citep{Foustoul2025}, 1 of 10 testable candidates has
-$p<0.05$ (0.6 expected). The PTF-conditioned Graham group behaves differently: 12 of 36
-testable candidates have $p<0.05$ (2.1 expected; binomial $p=6\times10^{-7}$; the pre-release
-calibration for this group gave a null rate of 0.063), and two have $\ln B>3$ and $q<0.05$
-(G15\_035 and G15\_037). Neither depends on its published phase: $\ln B$ at the published phase
-exceeds only 79\% and 80\% of phase-shifted values (H4 requires 95\%). In an exploratory control
+$p<0.05$ (0.6 expected); the group has little power. The PTF-conditioned Graham group (40 of its 41 objects have at least five visits) behaves
+differently: 12 of 36
+testable candidates have $p<0.05$ (2.1 expected; binomial probability $6\times10^{-7}$; the
+pre-release calibration for this group gave a null rate of 0.063), and two have $\ln B>3$ and
+$q<0.05$ (G15\_035 and G15\_037). Neither passes the phase test: $\ln B$ at the published phase
+exceeds only 79\% and 80\% of phase-shifted values (H4 requires 95\%). With the period changed
+to $0.9P$ and $1.1P$, $\ln B$ is $-7.2$ and $6.4$ for G15\_035 and $1.5$ and $4.0$ for G15\_037
+(3.3 and 3.9 at $P$), so neither prefers its published period. In an exploratory control
 that was not pre-registered, we shuffled the periods within this group; the excess remained
-(11 of 34 testable, $p=3\times10^{-6}$). In a second exploratory test we took the 15 CRTS-conditioned
+(11 of 34 testable, binomial probability $3\times10^{-6}$). This control is weak, because most
+periods in the group are long and similar (80\% lie between 1160 and 1960\,d). In a second exploratory test we took the 15 CRTS-conditioned
 Graham candidates that also have PTF data and scored them again as if CRTS were unavailable.
 Conditioned on CRTS, none of the 15 has $p<0.05$; conditioned on PTF alone (median 17 nights),
-4 of the same 15 do. The excess is therefore produced by conditioning on sparse PTF data and is
-not evidence for the published periods. The pooled test of the forecast and PTF-conditioned groups, a registered secondary
-analysis, gives 16 of 97 ($p=2\times10^{-4}$) and is driven entirely by this group.
+4 of the same 15 do (14 of them testable). With 15 objects this difference is suggestive only
+(exact paired test, probability 0.13). Taken together, the failed phase test, the period
+changes and these two controls indicate that the excess does not reflect the published
+periods, and point to the PTF conditioning as its origin. The pooled test of the forecast and PTF-conditioned groups, a registered secondary
+analysis, gives 16 of 97 (binomial probability $2\times10^{-4}$); the excess comes entirely from this group.
 
-\begin{figure}
+\begin{deluxetable*}{lrrrrr}
+\tablecaption{Candidates with $p<0.05$ in each analysis\label{tab:runs}}
+\tablehead{\colhead{Analysis} & \colhead{$n$} & \colhead{$k$} & \colhead{Expected} & \colhead{$P(\geq k)$} & \colhead{$f_{95}$}}
+\startdata
+\textbf{Primary (forecast group)} & 61 & 4 & 3.6 & 0.50 & 0.11 \\
+DR4 epochs after 2017 May 28 & 48 & 4 & 2.9 & 0.32 & 0.11 \\
+Unbinned transits & 62 & 4 & 3.7 & 0.51 & 0.11 \\
+Period marginalised & 59 & 6 & 3.5 & 0.14 & 0.14 \\
+Wider amplitude prior & 59 & 4 & 3.5 & 0.47 & 0.08 \\
+Flux errors as published\tablenotemark{a} & 62 & 4 & 3.7 & 0.51 & 0.12 \\
+Shuffled periods (control) & 41 & 5 & 2.4 & 0.10 & 0.22 \\
+\hline
+Gap group (secondary) & 10 & 1 & 0.6 & 0.46 & 0.57 \\
+PTF-conditioned Graham group (secondary) & 36 & 12 & 2.1 & $6\times10^{-7}$ & 0.41 \\
+\quad same, shuffled periods\tablenotemark{b} & 34 & 11 & 2.0 & $3\times10^{-6}$ & 0.47 \\
+\quad CRTS-conditioned objects on PTF alone\tablenotemark{b} & 14 & 4 & 0.8 & 0.008 & \nodata \\
+\enddata
+\tablecomments{$n$: testable candidates; $k$: number with $p<0.05$; Expected: $n$ times the
+null rate 0.0596; $P(\geq k)$: one-sided binomial probability; $f_{95}$: 95\% upper limit on
+the fraction of candidates whose ephemeris predicts DR4. Only the first row is the
+pre-registered test of H1.}
+\tablenotetext{a}{Added by Amendment 1.}
+\tablenotetext{b}{Exploratory; not pre-registered.}
+\end{deluxetable*}
+
+\begin{figure*}
+\epsscale{0.85}
 \plotone{fig1.pdf}
 \caption{Left: predictive $\ln B$ of the testable candidates (filled), with the stacked
 red-noise null (grey) and the distribution expected if every ephemeris were true (dashed). The
 dotted line marks $\ln B=3$. Right: posterior of the fraction $f$ of truly periodic sources, with
 its 95\% upper limit.\label{fig:lnb}}
-\end{figure}
+\end{figure*}
 
 \section{Discussion}
 
 \textit{What the test shows.} The published periods of the CRTS and PTF candidates, extended
 forward with phase and amplitude fixed from the discovery data, do not predict Gaia DR4 better
-than red noise does. The number of candidates with $p<0.05$ equals the number expected by
-chance, most candidates are predicted worse with the sinusoid than without it, and at most
+than red noise does. The number of candidates with $p<0.05$ is consistent with the number
+expected by chance, most candidates are predicted worse with the sinusoid than without it, and at most
 \RFupper\ of the testable candidates (95\%) can have an ephemeris that carries over.
 This agrees with the ZTF-based reassessment of \citet{Foustoul2025} and with the Gaia DR3
 $\rightarrow$ ZTF test of \citet{ElBadry2026}, and complements them: here the predictions go
-from the ground-based discovery data to Gaia and were public before the data existed.
-A small true fraction is what the gravitational-wave background requires, since the original
-candidate numbers would overproduce it \citep{Sesana2018, NANOGrav2023}.
+from the ground-based discovery data to Gaia and were public before the data were released.
+A small true fraction is also in line with the gravitational-wave background, which the
+original candidate numbers would overproduce \citep{Sesana2018, NANOGrav2023}. The result
+rests on 30 testable CRTS-conditioned and 31 testable PTF candidates; 77 of the 111 CRTS
+candidates could not be tested on their discovery data.
 
-\textit{The PTF-conditioned Graham group.} The excess in this secondary group does not depend on
-the published periods or phases, and it appears in objects of the forecast group as soon as
-their CRTS data are replaced by PTF data, so we attribute it to the test and not to binaries.
-These objects are conditioned on a median of 36 PTF nights spanning 4.3\,yr, less than one
-published period (median 4.6\,yr), so the forecast sinusoid is poorly constrained and can
-absorb any slow trend in the DR4 data that the fitted random walk does not predict.
-We could not reproduce the size of the excess with red noise alone. The end-to-end null
-simulation for this group gives a rate of $p<0.05$ of 0.063 for a damped random walk
-(pre-release), 0.093 for a steeper spectrum, and 0.073 to 0.077 when the true damping time is
-3 to 10 times longer than the fitted one (the last two are exploratory), against 0.33
-observed. Whatever produces the excess is therefore not captured by these red-noise models
-\citep[see also][]{Vaughan2016}; it could lie in the quasars' variability or in the PTF
-photometry. We report it as a caution for forward tests: a calibrated null rate is only as
-good as the model of the discovery data, and a test conditioned on less than one cycle of
-data should not be read as a test of the period.
+\textit{The PTF-conditioned Graham group.} The excess in this secondary group does not track
+the published periods or phases, and a similar excess appears in objects of the forecast group
+when their CRTS data are replaced by PTF data. We therefore do not read it as evidence for
+binaries, but we have not identified its cause. These objects are conditioned on a median of
+36 PTF nights spanning 4.3\,yr, less than one published period (median 4.6\,yr), so the
+forecast sinusoid is poorly constrained and can absorb a slow trend in the DR4 data that the
+fitted random walk does not predict. The number of nights is not what matters within the
+group: objects with at most the median number give 7 of 18 and the others 5 of 18.
+Red noise of the kinds we simulated does not reproduce the size of the excess. The end-to-end
+null simulation for this group gives a rate of $p<0.05$ of 0.063 for a damped random
+walk (pre-release), 0.093 for a steeper spectrum, and 0.073 to 0.077 when the true damping
+time is 3 to 10 times longer than the fitted one (the last two are exploratory), against 0.33
+observed. The cause could lie in quasar variability that these models miss
+\citep[e.g.][]{Vaughan2016} or in the PTF photometry. This matters for the primary sample too:
+its four candidates with $p<0.05$ are all PTF-conditioned, although their number is consistent
+with chance. We report the excess as a caution for forward tests: a calibrated null rate is
+only as good as the model of the discovery data, and a test conditioned on less than one cycle
+of data should not be read as a test of the period.
 
 \textit{Limitations.} (i) The pre-registration text was committed four days after the DR4
-release (Section~2). (ii) The test assumes a strictly periodic sinusoid, whereas binary
+release (Section~\ref{sec:prereg}). (ii) The test assumes a strictly periodic sinusoid, whereas binary
 signatures may be non-sinusoidal or drift in phase \citep{Lin2026}, so a failed forecast rules
 out a stable sinusoid, not a binary. (iii) Only \NGrCrts\ of the \NGr\ CRTS candidates could be
 conditioned on CRTS data, because the CRTS light-curve service was largely unavailable when the
-predictions were frozen. (iv) Gaia's sparse cadence limits power for periods longer than the
-test window, and the real cadence gave lower power for the CRTS sample than the mock cadence
-did. (v) DR4 epoch photometry differs in format from DR3 and its flux errors require a
+predictions were frozen. (iv) Gaia's sparse cadence
+limits power for periods longer than the test window. (v) DR4 epoch photometry differs in format from DR3 and its flux errors require a
 renormalisation published by DPAC on release day; Amendment~1, committed before any candidate's
 epoch photometry was downloaded, records the column mapping, the treatment of rejected
 transits and this renormalisation. The result is the same with the errors as published.
 
+\section{Conclusions}
+
+\begin{enumerate}
+\item In the primary sample (34 CRTS and 33 PTF candidates conditioned on their discovery
+survey), the published periods do not predict Gaia DR4 photometry better than red noise: 4 of
+61 testable candidates have $p<0.05$, where 3.6 are expected by chance.
+\item No candidate of the primary sample passes the pre-registered criterion for an individual
+detection, and at most \RFupper\ of its testable candidates (95\%) have an ephemeris that
+carries into DR4.
+\item Five sensitivity analyses give the same answer.
+\item A secondary group of CRTS candidates conditioned on PTF data shows a strong excess
+(12 of 36). Its two formal survivors fail the phase and period checks, and the excess remains
+when periods are shuffled, so it does not support the published periods. Its cause is not
+identified. Forward tests conditioned on less than one cycle of data should not be read as
+tests of the period.
+\item The test rules out stable sinusoids at the published periods; it does not rule out
+binaries whose signal is irregular or drifts in phase.
+\end{enumerate}
+
 \begin{acknowledgments}
-This work uses data from the European Space Agency mission Gaia, processed by the Gaia Data
-Processing and Analysis Consortium (DPAC); from the Catalina Real-time Transient Survey;
-and from the Palomar Transient Factory and the Zwicky Transient Facility, obtained from the
-NASA/IPAC Infrared Science Archive. [AI-USE STATEMENT --- TBD]
+This work has made use of data from the European Space Agency (ESA) mission Gaia
+(\url{https://www.cosmos.esa.int/gaia}), processed by the Gaia Data Processing and Analysis
+Consortium (DPAC, \url{https://www.cosmos.esa.int/web/gaia/dpac/consortium}). Funding for the
+DPAC has been provided by national institutions, in particular the institutions participating
+in the Gaia Multilateral Agreement. It also uses data from the Catalina Real-time Transient
+Survey, and from the Palomar Transient Factory and the Zwicky Transient Facility obtained from
+the NASA/IPAC Infrared Science Archive.
+
 \end{acknowledgments}
 
-\software{astropy, astroquery, celerite2 \citep{celerite2}, numpy, scipy, pandas}
+\noindent % AI-USE STATEMENT: drafted by Claude from the project record; the author must confirm or
+% rewrite it (in particular the last sentence) before submission.
+\textbf{Use of AI tools.} An AI assistant (Claude, Anthropic) was used throughout this work,
+under the direction of the author. It wrote the analysis code, drafted the pre-registration
+and its amendment, ran the analysis and drafted this text. The author chose the question and
+approved the pre-registration and the amendment before each was committed. The
+pre-registration, the amendment, the record of decisions and all code are public, so that
+every step can be checked. The author has reviewed the results and the text and takes full
+responsibility for the content of this paper.
+
+
+\noindent\textbf{Data and code availability.} The pre-registration and its amendment, the code,
+the frozen predictions and all result files are at
+\url{https://github.com/brkh1222-byte/gaia-dr4-periodic-quasars}. The Gaia DR4 epoch photometry
+is available from the Gaia archive; the repository lists the source identifiers used and the
+checksums of the downloaded files.
+
+\software{astropy, astroquery, pyvo, celerite2 \citep{celerite2}, numpy, scipy, pandas}
 
 \bibliographystyle{aasjournal}
 \bibliography{refs}
