@@ -25,28 +25,143 @@
 \affiliation{Independent researcher}
 
 \begin{abstract}
-Several hundred quasars have been proposed as sub-parsec supermassive black hole binaries
-because their optical light curves appear periodic over 1.5--3 cycles. Red-noise
-variability produces such apparent periods readily. We test whether the published periods
-of the CRTS \citep{Graham2015} and PTF \citep{Charisi2016} candidates, with phase and
-amplitude taken from the discovery data alone, predict Gaia DR4 G-band photometry
-obtained after each catalogue was published better than a damped random walk conditioned
-on the same data. The frozen parameters, predictions and analysis code were public before the DR4 release;
-the pre-registration text with the scoring rule and decision thresholds was committed four
-days after it, before any DR4 data were accessed (commit \prereghash).
-The primary sample is the 67 candidates that could be conditioned on their discovery survey
-(34 of the 111 CRTS candidates and all 33 PTF candidates). Of its \RNtest\ testable
-candidates, \RHoneK\ are predicted better by their sinusoid at $p<0.05$, where \RHoneExpected\
-are expected from red noise alone (binomial probability 0.50), and none passes the
-pre-registered criterion for an individual detection. The fraction of testable candidates whose
-published ephemeris predicts DR4 is below \RFupper\ at 95\% credibility. A secondary group of
-41 CRTS candidates, conditioned on PTF data because their CRTS light curves were unavailable,
-shows an excess (12 of 36), but the excess remains when the periods are shuffled, so it does not
-support the published periods. As a group, the published periods of the primary sample did not
-persist into Gaia DR4.
+Quasars are the bright centres of galaxies, powered by gas falling onto a supermassive black
+hole. Several hundred quasars have been proposed as supermassive black hole binaries, pairs of
+such black holes that orbit each other less than a parsec apart. The reason is that their
+brightness seems to rise and fall with a period of about one to a few years. Most of these periodic quasars
+show only 1.5 to 3 cycles. Quasars also vary at random. This variation is called red noise and
+is often modelled as a damped random walk, and it readily produces apparent periods of this
+kind. A true period should go on predicting the brightness in later data that played no part in
+finding it. We tested this for the candidates found in the Catalina Real-time Transient Survey
+\citep[CRTS;][]{Graham2015} and the Palomar Transient Factory \citep[PTF;][]{Charisi2016}. For
+each candidate we modelled the signal as a sine wave at the published period, with its phase and
+amplitude taken from the discovery data alone. This gives a forecast, or ephemeris, for later dates. We asked
+whether it predicts Gaia Data Release 4 (DR4) epoch photometry better than a damped random walk
+fitted to the same data. These are the individual brightness measurements of the Gaia satellite
+in its G band, and we used only those made after each catalogue was published. The forecasts,
+model parameters and analysis code were public before DR4 was released. The pre-registration
+text, with the scoring rule and the decision thresholds, was committed four days after the
+release and before any DR4 data were accessed (commit \prereghash). The primary sample is the
+\Ncand\ candidates that could be fitted to data from their own discovery
+survey. These are \NGrCrts\ of the
+\NGr\ CRTS candidates and all \NC\ PTF candidates. A candidate is testable if its Gaia data
+would reveal a true signal at least half the time. Of the \RNtest\ testable candidates,
+\RHoneK\ were predicted better by their sine wave at $p<0.05$. Red noise alone is expected to
+give \RHoneExpected\ such cases by chance, and a binomial test gives a probability of 0.50 of
+at least this many. No candidate passed the pre-registered criterion for an individual
+detection. At 95\% credibility, the fraction of testable candidates whose published ephemeris
+predicts DR4 is below \RFupper. A secondary group of 41 CRTS candidates was fitted to PTF data
+because their CRTS light curves were unavailable. This group shows an excess, with 12 of 36
+testable candidates at $p<0.05$. But the excess remains when the periods are shuffled between
+candidates, so it does not support the published periods. As a group, the published periods of
+the primary sample did not persist into Gaia DR4.
 \end{abstract}
 
 \section{Introduction}
+
+\subsection{Background from first principles}\label{sec:background}
+
+This subsection explains the ideas that the rest of the paper relies on, for readers outside the
+field.
+
+\paragraph{Quasars and supermassive black holes.} Most large galaxies have a supermassive black
+hole at their centre, with a mass of millions to billions of times that of the Sun. When gas
+falls towards such a black hole it forms a rotating disc, the accretion disc, which is heated to
+high temperatures and glows. The disc can outshine all the stars of its galaxy. A galaxy centre
+that shines in this way is an active galactic nucleus (AGN), and the most luminous ones are
+called quasars.
+
+\paragraph{Why a binary could make a quasar periodic.} When two galaxies merge, their central
+black holes sink to the centre of the new galaxy and can end up orbiting each other as a
+supermassive black hole binary (SMBHB). For a pair with a total mass of $10^9$ solar masses
+separated by 0.01\,pc (about 2000 times the Earth--Sun distance), the orbital period is about three years. The
+orbit could make the quasar's light vary with the same rhythm, for example because gas is fed
+onto the black holes in periodic bursts, or because the light from gas moving with a black hole
+is brighter when it moves towards us and fainter when it moves away (relativistic Doppler
+boosting). Such a quasar is called a periodic quasar.
+
+\paragraph{Light curves and surveys.} A light curve is a record of an object's brightness over
+time. Astronomers measure brightness in magnitudes, a logarithmic scale in which larger numbers
+mean fainter objects; a difference of 1\,mag is a factor of about 2.5 in brightness. The
+candidates tested here were found in light curves from ground-based surveys that imaged large
+parts of the sky again and again for years, the Catalina Real-time Transient Survey (CRTS) and
+the Palomar Transient Factory (PTF). We call these the discovery data.
+
+\paragraph{Random variability (red noise).} Quasars vary in brightness even without a companion
+black hole, and these changes are random rather than periodic. They are larger on longer
+timescales (up to a limit), which is why such variability is called red noise, by analogy with red light,
+which has long wavelengths. A simple model that describes it well is the damped random walk
+(DRW) \citep{Kelly2009}. In it the brightness takes small random steps but is pulled back
+towards its average level. Over times much shorter than a damping time $\tau$ it wanders like a
+random walk; over much longer times it fluctuates about the average.
+
+\paragraph{Why red noise can mimic a period.} Over a few years, a random walk often rises and
+falls once or twice. If a light curve covers only 1.5 to 3 apparent cycles, such a wander can be
+fitted well by a sine wave. Searches of many thousands of quasars, each over many trial
+periods, therefore find apparent periods in some quasars that are not periodic at all
+\citep{Vaughan2016}. A short light curve alone often cannot tell the two cases apart
+reliably.
+
+\paragraph{Ephemerides, phase and forward tests.} An ephemeris is a rule that predicts how an
+object will appear at future dates. Here it is a sine wave with a period $P$, an amplitude (the
+size of the brightness swing) and a phase (the position in the cycle at a given date, which fixes
+the dates of maxima and minima). A truly periodic source keeps its rhythm, so its ephemeris should
+go on predicting later data. A random wander that happened to look periodic should not. The
+cleanest test is therefore a forward test, on data taken after the period was found. The
+published papers gave periods but no phases, so we take the phase and amplitude from the
+discovery data (Section~\ref{sec:prereg}). As a control, we also give each candidate the period of
+another candidate; if the published periods carry information, these shuffled periods should
+do worse.
+
+\paragraph{Gaia and epoch photometry.} Gaia is a satellite of the European Space Agency that
+scans the whole sky over and over, measuring the positions and brightness of more than a
+billion
+stars and other sources, among them many quasars. Each time a source crosses Gaia's field of
+view (a transit), its brightness is measured in the G band, a broad band of visible and
+near-infrared light. Epoch photometry is the list of these individual measurements with their
+times, as opposed to a single average brightness. Because of the way Gaia scans, the
+measurements come at irregular times. Data Release 4 (DR4) contains the epoch photometry from
+2014 July to 2020 January. We use only the measurements made after each discovery paper was
+submitted, from 2015 July for the CRTS candidates and 2016 April for the PTF candidates. Because the G band differs from the survey bands, our models allow for an offset and a
+scale factor between them.
+
+\paragraph{Comparing two forecasts.} We fit two models to the discovery data of each candidate:
+model D, the damped random walk alone, and model S, the damped random walk
+plus a sine wave at the published period. Both are Gaussian processes, statistical models in which the brightness at different
+times is correlated in a set way, so that past data constrain future values together with their
+uncertainty. Each model thus forecasts a range of likely brightness values at the Gaia dates. We
+score the two forecasts by the predictive Bayes factor $B$, the ratio of the probabilities that
+models S and D give to the Gaia data actually observed. $\ln B>0$ favours the sine wave and
+$\ln B<0$ red noise alone; $\ln B=3$ means odds of about 20 to 1.
+
+\paragraph{p-values and testability.} Even if no candidate were periodic, some would reach
+$\ln B>0$ by chance. For each candidate we therefore simulate 1000 sets of Gaia data from model D at the real
+Gaia dates. The $p$-value is the fraction of these simulations that give a $\ln B$ at least as
+large as the observed one. A small $p$-value, conventionally below 0.05, means that red noise
+rarely scores as well. A candidate is testable if a true sine wave would give $p<0.05$ in at
+least half of simulated cases (a power of at least 50\%), so that a failed forecast is
+informative.
+
+\paragraph{How many would pass by chance.} When many candidates are tested, a few small
+$p$-values are expected even if none is periodic. If each of $n$ candidates has probability $r$
+of $p<0.05$ under red noise, about $nr$ are expected to pass, and the binomial distribution gives
+the probability of seeing at least $k$ passes by chance. Only a count well above $nr$ is evidence
+that some periods are real. Our calibration gives $r$ slightly above 0.05. For single
+candidates, the Benjamini--Hochberg procedure converts $p$-values into $q$-values, which limit
+the expected share of false detections among those claimed. We also estimate the fraction $f$
+of candidates whose ephemeris truly predicts the Gaia data.
+
+\paragraph{Pre-registration.} In a pre-registration the predictions, the scoring rule and the
+decision thresholds are fixed and made public before the test data are seen. This prevents the
+analysis from being tuned, deliberately or not, towards a desired result, for example by
+choosing the best-looking of many reasonable analyses. DR4 was released on a known date, 2026
+December 2, which made a blind test possible. Our forecasts, model parameters and code were
+public before the release. The full pre-registration text was committed four days after the
+release, before anyone on the project accessed DR4 data (Section~\ref{sec:prereg}). Each version
+is a public commit in the project repository, so later changes can be detected. Changes are
+reported as dated amendments, and analyses that were not planned are labelled exploratory.
+
+\subsection{Periodic-quasar candidates and this test}
 
 Supermassive black hole binaries (SMBHBs) are expected after galaxy mergers and are the
 likely source of the nanohertz gravitational-wave background reported by pulsar timing
@@ -342,15 +457,8 @@ the NASA/IPAC Infrared Science Archive.
 
 \end{acknowledgments}
 
-\noindent % AI-USE STATEMENT: drafted by Claude from the project record; the author must confirm or
-% rewrite it (in particular the last sentence) before submission.
-\textbf{Use of AI tools.} An AI assistant (Claude, Anthropic) was used throughout this work,
-under the direction of the author. It wrote the analysis code, drafted the pre-registration
-and its amendment, ran the analysis and drafted this text. The author chose the question and
-approved the pre-registration and the amendment before each was committed. The
-pre-registration, the amendment, the record of decisions and all code are public, so that
-every step can be checked. The author has reviewed the results and the text and takes full
-responsibility for the content of this paper.
+% AI-use statement: the author's text from bh-outburst-decay, used in all papers on the author's instruction (2026-12-17).
+\noindent\textbf{Use of AI tools.} An AI assistant (Claude, Anthropic) was used, under the direction of the author. It wrote and debugged the analysis scripts. The choice of sample and the decisions on what to report were developed by the author with AI assistance. The analysis plans, the record of their deviations and all code are public, so that every step can be checked. The author has reviewed the code, the results and the text and takes full responsibility for the content of this paper.
 
 
 \noindent\textbf{Data and code availability.} The pre-registration and its amendment, the code,
