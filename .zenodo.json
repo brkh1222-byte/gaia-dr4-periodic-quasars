@@ -1,0 +1,36 @@
+{
+  "title": "Code, pre-registration and results for “A Pre-registered Test of Published Periodic-Quasar Ephemerides with Gaia DR4 Epoch Photometry”",
+  "upload_type": "software",
+  "description": "<p>Research compendium for the preprint <em>A Pre-registered Test of Published Periodic-Quasar Ephemerides with Gaia DR4 Epoch Photometry</em>.</p><p>It contains the analysis code and tests, the pre-registration (commit 8bda248) and its amendment, the result tables, the figures and the manuscript (PDF and LaTeX source). The Gaia DR4 epoch photometry is not included; it is public from the ESA Gaia archive.</p><p>Licence: code under MIT (see LICENSE).</p><p>An AI assistant (Claude, Anthropic) wrote the analysis code under the author's direction; see the paper's AI-use statement.</p>",
+  "creators": [
+    {
+      "name": "Jadamba, Berkh",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "license": "mit",
+  "access_right": "open",
+  "keywords": [
+    "quasars",
+    "supermassive black hole binaries",
+    "periodicity",
+    "Gaia DR4",
+    "epoch photometry",
+    "red noise",
+    "pre-registration"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1093/mnras/stv1726",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1093/mnras/stw1838",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    }
+  ]
+}
