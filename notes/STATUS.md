@@ -1,5 +1,9 @@
 # STATUS — 8 Dec 2026 — DR4 analysis done; paper draft complete, awaiting the researcher's read
 
+**Update 26 Dec 2026:** `paper/main.tex` and `paper/main.pdf` now hold the revised version, with a new title and
+plainer wording (supplied by the author, wording simplified with ChatGPT from the earlier Claude draft). Results are
+unchanged. Its numbers are typed in the text; `paper/results_macros.tex` belongs to the earlier version.
+
 ## Where this project is (8 Dec 2026, plain language)
 
 - **Result (primary, pre-registered):** 4 of 61 testable candidates have p < 0.05; 3.6 expected by

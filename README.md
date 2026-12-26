@@ -12,7 +12,9 @@ Candidate ephemerides (CRTS/PTF/ZTF) → pre-Gaia DRW and sinusoid fits → **pr
 
 ## Status
 
-🟡 Proposal stage (Nov 2026)
+Finished (Dec 2026). In the main sample, 4 of 61 testable candidates reached p < 0.05, where 3.6 are expected by chance, so the published periods did not improve predictions over red noise.
+
+Paper: *Can Published Quasar Cycles Predict Later Changes in Brightness? A Pre-registered Test with Gaia DR4* ([PDF](paper/main.pdf), [Zenodo](https://doi.org/10.5281/zenodo.25487736)). Claude (Anthropic) wrote the analysis scripts and drafted the original text; ChatGPT (OpenAI) helped simplify the wording of the current version.
 
 ## Data credit
 
