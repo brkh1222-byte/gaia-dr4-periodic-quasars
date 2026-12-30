@@ -4,55 +4,27 @@
 
 \begin{document}
 
-\title{Can Published Quasar Cycles Predict Later Changes in Brightness? A Pre-registered Test with Gaia DR4}
+\title{Can Published Quasar Cycles Predict Later Changes in Brightness? A Test with Gaia DR4}
 
 \author[0009-0000-3950-2065]{Berkh Jadamba}
 
 \affiliation{Independent researcher}
 
 \begin{abstract}
+A quasar is the bright centre of a galaxy. Suppose it seems to brighten every four years. If the pattern is real and stable, observations made years later should catch it brightening when we predicted. The difficulty is that quasars also flicker irregularly. A bright spell can last for months, so a short record can look like a repeating wave. Many published claims cover just 1.5 to 3 apparent cycles. We asked whether those cycles could predict later brightness measurements by the Gaia satellite.
 
-If a quasar brightens and fades every few years, can we predict when it will brighten again? Quasars are the bright centres of galaxies, powered by gas falling towards supermassive black holes. Several hundred seem to follow a regular cycle. Two supermassive black holes orbiting each other could explain this pattern. But most observations cover only 1.5 to 3 apparent cycles, short enough for random brightness changes, known as red noise, to look regular.
+For each quasar we made two forecasts. One allowed only irregular changes, called red noise. The other added a wave that repeated at the published interval. We used the original observations to estimate how large the wave was and when it should peak. We then checked these predictions against Gaia without moving the peaks to fit the new observations. We posted the forecasts, code and main decision rules before Gaia Data Release 4 (DR4). We posted the full plan four days after release, before inspecting the new data.
 
-We used two sky surveys to predict what the Gaia satellite would see years later. For each quasar, we compared a forecast based on red noise alone with one that added a repeating wave. We used the published cycle length, or period, and estimated the size and timing of the wave from the original observations.
+We recovered the discovery records for 34 of 111 candidates from the Catalina Real-time Transient Survey (CRTS) and all 33 from the Palomar Transient Factory (PTF). For 61 of these 67 objects, simulations showed that we could detect the predicted wave at least half the time if it were present. Four of the 61 passed our first test ($p<0.05$). Red noise alone would produce 3.6 passes on average and four or more about half the time. None passed the stricter test for an individual discovery. In fact, for 35 of the 61 objects, the later observations were more than 20 times as likely under red noise alone as under the model with a repeating wave. Under our model, the fraction that followed their predicted cycles had a median estimate of 5\% and a 95\% upper limit of 11\%.
 
-Our predictions, code and main decision rules were public before Gaia Data Release 4 (DR4). We posted the full pre-registration four days after release, before anyone on the project accessed the data.
+For 41 other CRTS quasars, we had to build forecasts from PTF records instead. Here 12 of 36 testable objects passed. When we deliberately gave each quasar another object's cycle length, 11 of 34 still passed. We cannot explain that excess. In the main sample, knowing the published cycle did not improve forecasts overall. This tests whether the timing held up. A pair of black holes could still be present without producing a steady wave.
 
-We could use the original observations for 34 of 111 candidates from the Catalina Real-time Transient Survey (CRTS) and all 33 from the Palomar Transient Factory (PTF). For 61 of these 67 quasars, our simulations could detect the predicted signal at least half the time. Four of the 61 met our initial threshold of $p<0.05$. Red noise alone would produce 3.6 such cases on average, with a 50\% chance of four or more. None passed our stricter test for an individual detection. The 95\% upper credible limit on the fraction of testable candidates that followed their predicted cycles was 11\%.
-
-For 41 other CRTS candidates, we used PTF data because their original records were unavailable. Here, 12 of 36 testable candidates reached $p<0.05$. Nearly as many passed when we swapped periods between quasars. This leaves the excess unexplained. In the main sample, adding the published cycles gave no overall improvement over red noise alone.
-
+\smallskip\noindent\textbf{Reading the numbers.} $P$ is the time between predicted peaks. Lowercase $p$ is the fraction of red-noise simulations that scored as well as the real data or better. $q$ adjusts for testing many quasars. $B$ compares the likelihood of the data with and without the wave. Its logarithm $\ln B$ is positive when the wave helps and negative when it hurts. $f$ is the fraction of testable quasars that followed the forecast cycles.
 \end{abstract}
 
 \section{Introduction}
 
-\subsection{Why a quasar might brighten and fade in a cycle}
-
-Most large galaxies have a central black hole with millions or billions of times the mass of the Sun. Gas falling towards it forms a spinning disc, called an accretion disc. The gas gets so hot that it can outshine all the stars in the galaxy combined. Astronomers call the brightest of these active galactic nuclei quasars.
-
-When two galaxies merge, their central black holes can end up orbiting each other as a supermassive black hole binary. A pair with a combined mass of one billion Suns, separated by 0.01 parsecs (about 2,000 times the Earth--Sun distance), would complete an orbit in about three years.
-
-The quasar might brighten at the same point in each orbit if gas falls towards the black holes in regular bursts. Glowing gas travelling with one black hole can also appear brighter as it moves towards us and fainter as it moves away. Astronomers call this effect relativistic Doppler boosting.
-
-\subsubsection*{How we measure brightness}
-
-CRTS and PTF repeatedly photographed large areas of the sky. These original observations, which we call the discovery data, give us a record of each quasar's brightness over time, or light curve. Brightness is measured in magnitudes. A larger number means a fainter object, and one magnitude corresponds to a factor of about 2.5 in brightness.
-
-\subsubsection*{Why random changes can look regular}
-
-A quasar can brighten and fade even if it has only one black hole. These random changes tend to be larger over longer stretches of time, up to a limit. Astronomers call this pattern red noise.
-
-The damped random walk (DRW) model describes this behaviour \citep{Kelly2009}. Brightness wanders in small, random steps over short periods and tends to return towards its average over longer ones. The damping time, $\tau$, describes how long the effect of an earlier change tends to last.
-
-Suppose a quasar brightens, fades and brightens again. A smooth wave might fit those observations well. But how much would we trust it to predict the next peak? When we search thousands of short light curves and try many periods for each, some will look regular by chance \citep{Vaughan2016}.
-
-\subsubsection*{How we test a prediction}
-
-To predict the next peak, we need the period (how long a cycle takes) and the phase (where we are in the cycle on a given date). The amplitude tells us how large the swing should be. Together these give us a forecast, called an ephemeris.
-
-If the cycle is stable, its forecast should work years later. We also tried giving each quasar another quasar's period. If the original periods matter, swapping them should make the forecasts worse.
-
-We tested our forecasts with the European Space Agency's Gaia satellite. Gaia repeatedly scanned more than a billion objects at irregular intervals. Each time an object crossed its field of view, Gaia measured its brightness in the G band, which covers visible and near-infrared light. The individual measurements and their dates make up the epoch photometry.
+Gas falling towards a supermassive black hole powers a quasar. If two black holes orbit one another, their motion could produce a repeating change in brightness. But an irregular source can also rise and fall several times at roughly even intervals \citep{Vaughan2016}. Fitting a wave to those same observations cannot settle the question. A better test is to mark the expected peaks on a calendar and see what a different telescope recorded.
 
 \subsection{What earlier studies found}
 
@@ -62,57 +34,19 @@ Most of those apparent cycles became less convincing as more observations came i
 
 Gaia DR4 covers 25 July 2014 to 20 January 2020 \citep{GaiaDR4}, including much of the gap between CRTS (ending around 2013) and ZTF (starting in 2018). This gave us measurements that played no part in the original discoveries.
 
-While we were preparing this study, \citet{Wu2026} posted a pre-registered test of the 86 ZTF candidates from \citet{Chen2024} using later ZTF observations. To our knowledge, ours is the first study to fix forecasts in advance for the CRTS and PTF samples and the first to test periodic-quasar candidates against Gaia DR4.
-
 \section{Pre-registration and data}
 
-\subsubsection*{What we decided in advance}
+On 28 November 2026 we posted the forecasts, settings, code and main rules (commit 9284e83). DR4 appeared on 2 December. We posted the full plan on 6 December (8bda248), before accessing the measurements. Checksums verified that the forecast files had not changed.
 
-To avoid tailoring the test to the results, we posted our predictions, model settings, code (commit 9284e83) and a one-page plan on 28 November 2026. The plan specified the group test (H1), the expected rate of chance results, the testability rule and the thresholds for individual detections.
+\textbf{Discovery records.} We used the periods printed by \citet{Graham2015} and \citet{Charisi2016}. Neither catalogue gave error bars on those periods. We estimated wave size and timing from nightly observations before 27 July 2015 (CRTS) or 4 April 2016 (PTF), the respective submission dates. We tested only later Gaia visits, grouping measurements within one day.
 
-Gaia DR4 came out on 2 December 2026. We posted the full pre-registration on 6 December, four days later (commit 8bda248), before anyone on the project downloaded or inspected DR4 data. Checksums in the repository confirm that the model and prediction files were identical to those posted on 28 November.
+The main sample used 34 CRTS records calibrated to the V band and 33 PTF records in the Mould-R filter \citep{Law2009}. Of the remaining 77 CRTS objects, 41 had substitute PTF records, 31 had no available record and five had fewer than ten nights. We kept the 41 separate because a forecast based on a different telescope might behave differently.
 
-The full plan lists each candidate, the source of each value and the scoring and decision rules. We documented changes in a dated amendment and a public decision log. We label unplanned tests as exploratory.
+We also tested 85 of 257 candidates from \citet{Foustoul2025} using Gaia visits in the gap between CRTS and ZTF. We lacked 158 original records and 14 objects failed the brightness cut. We fitted ZTF data, adding CRTS for 12 sources. Missing records or periods prevented scoring the PS1 sample \citep{Liu2019} and three ZTF objects \citep{Chen2024}.
 
-\subsubsection*{How we built the forecasts}
+\textbf{Gaia measurements.} We required $G<20.7$, where $G$ is the average magnitude in Gaia's broad optical band. All 193 matches lay within 0.20 arcseconds of the targets. We chose the closer match for G15\_103 and corrected a query that could round source identifiers before downloading the records.
 
-The papers gave no phase or reference date for the cycles. \citet{Graham2015} and \citet{Charisi2016} also gave no period uncertainties. We used each period exactly as printed and estimated phase and amplitude from observations made before the paper's first arXiv submission. We fixed these estimates and their uncertainties before DR4 came out.
-
-\subsubsection*{The main sample}
-
-\citet{Graham2015} reported 111 CRTS candidates, and \citet{Charisi2016} reported 33 PTF candidates. We could use the original survey data for 34 CRTS candidates and all 33 PTF candidates. These 67 quasars make up our main sample.
-
-For CRTS, we used unfiltered Catalina Sky Survey measurements calibrated to the V band. For PTF and its successor, iPTF, we used Mould-R measurements from the NASA/IPAC Infrared Science Archive \citep[IRSA;][]{Law2009}. We grouped the measurements by night.
-
-The CRTS data service was often unavailable in November 2026. For 41 of the remaining 77 CRTS candidates, we used PTF or iPTF observations from before the cutoff and reported the results separately. We excluded 31 candidates with no available light curve from either survey and 5 with fewer than 10 observing nights.
-
-\subsubsection*{Other candidates}
-
-\citet{Foustoul2025} listed 36 strong and 221 weaker candidates. We could score 85 of the 257. We lacked the original CRTS light curves for 158, and 14 missed our brightness cutoff. We fitted ZTF g-band data, plus CRTS data for 12 objects, and tested against Gaia measurements between CRTS and ZTF. We call this the gap group.
-
-We listed but could not score the PS1 candidates from \citet{Liu2019}, whose original light curves were unavailable to the public, or three ZTF candidates from \citet{Chen2024}, whose longer-term periods were missing from the tables.
-
-\subsubsection*{Which Gaia measurements we used}
-
-We required a mean Gaia DR3 magnitude of $G<20.7$. We used Gaia observations after each paper's first arXiv submission, 27 July 2015 for CRTS and 4 April 2016 for PTF. We grouped observations into visits spanning at most one day.
-
-For some active galactic nuclei, DR3 covered the first 34 months of DR4. No one on the project inspected DR3 epoch photometry before we finished the main analysis. We also repeated the test using only data after 28 May 2017, when the DR3 window ended.
-
-\subsubsection*{Matching the quasars to Gaia}
-
-All 193 candidates (67 main, 41 with substitute PTF data and 85 gap) had individual Gaia measurements. We searched within 1 arcsecond of each position. The largest separation among selected matches was 0.20 arcseconds. G15\_103 had a second match at 0.62 arcseconds. We used the closer one.
-
-A failed query could cause the original script to round Gaia's 19-digit source identifiers. Before downloading any epoch files, we replaced it with a script that ran the same query and kept all 19 digits (decision log, 7 December 2026).
-
-\subsubsection*{Amendment 1}
-
-Our plan allowed us to document differences from the expected DR3 format before scoring. Using the DR4 documentation and data for one unrelated star, we posted Amendment 1 on 7 December 2026 (commit 3bcddc7), before downloading any candidate's epoch photometry.
-
-The columns for time, measured light (flux) and flux uncertainty had new names but unchanged meanings. DR4 had no rejection flags for individual observations. We excluded only the 23 of 17,155 observations without a usable G-band flux.
-
-On release day, Gaia's Data Processing and Analysis Consortium (DPAC) reported that the flux uncertainties needed correcting. We added the correction terms in quadrature, taking the square root of the sum of the squares. The median increase was 12\%. We also repeated the analysis with the original uncertainties.
-
-Gaia DR4 known issues: \url{https://www.cosmos.esa.int/web/gaia/dr4-known-issues}
+On 7 December, before downloading candidate measurements, we documented the changed column names and missing rejection flags (Amendment 1, 3bcddc7). We discarded 23 of 17,155 readings without usable flux. We combined the Gaia team's uncertainty corrections in quadrature, increasing typical errors by 12\%. We repeated the test without the correction and separately excluded dates overlapping DR3, whose individual brightness records we had not inspected.
 
 \section{Method}
 
@@ -126,91 +60,34 @@ A quasar's brightness today usually tells us more about tomorrow than about next
 
 Model D uses a damped random walk to describe random changes around an average brightness. Its covariance, which measures how closely two observations are related, is $\sigma^2\exp(-|\Delta t|/\tau)$. Here, $\sigma$ sets the size of the random fluctuations, $\Delta t$ is the time between observations and $\tau$ is the damping time.
 
-Model S adds a repeating wave at the published period $P$. We write the wave as $a\cos(2\pi t/P)+b\sin(2\pi t/P)$. The coefficients $a$ and $b$ together determine the size and timing of the wave. We gave each a broad Gaussian prior with $\sigma_s=1$ magnitude, allowing the discovery data to guide both estimates.
+Model S adds a repeating wave at the published period $P$. We write the wave as $a\cos(2\pi t/P)+b\sin(2\pi t/P)$. Here $t$ is time and the coefficients $a$ and $b$ together determine the size and timing of the wave. We gave each a broad Gaussian prior with $\sigma_s=1$ magnitude, allowing the discovery data to guide both estimates.
 
 We fitted $\sigma$, $\tau$ and an extra white-noise term to the discovery data alone, then held them fixed. Both models predicted a range of brightness values at each Gaia visit. Model S included uncertainty in the wave's amplitude and phase.
 
 Gaia and the ground-based surveys measure different ranges of light. We modelled Gaia's magnitude as $c+s\,x(t)+\epsilon$, where $x(t)$ is the modelled magnitude in the original survey. The offset $c$ adjusts the average, $s$ scales the variations and $\epsilon$ represents noise.
 
-We used the same assumptions for both models and averaged over the possible values of these adjustments. The offset $c$ followed $\mathcal{N}(0,1\,\mathrm{mag}^2)$, the scale factor $s$ followed a log-normal distribution with $\ln s\sim\mathcal{N}(0,0.35^2)$, and the extra Gaia noise $j$ followed a half-normal distribution with a scale of 0.05 mag.
+We used the same assumptions for both models and averaged over the possible values of these adjustments. Here $\mathcal{N}$ denotes a normal distribution, and mag is short for magnitude, the brightness scale used by astronomers. The offset $c$ followed $\mathcal{N}(0,1\,\mathrm{mag}^2)$, the scale factor $s$ followed a log-normal distribution with $\ln s\sim\mathcal{N}(0,0.35^2)$, and the extra Gaia noise $j$ followed a half-normal distribution with a scale of 0.05 mag.
 
-\subsubsection*{How we scored each forecast}
 
-The predictive Bayes factor $B$ compares the likelihoods the two models assign to the Gaia data, $\mathbf{y}_{\rm G}$, given the discovery data, $D_{\rm disc}$. We score forecasts using its natural logarithm.
+\textbf{Scoring a forecast.} We divide the likelihood of Gaia's observations under the wave model (S) by their likelihood under red noise alone (D). Taking the natural logarithm gives a score of zero for a tie. A score of 3 means the observations were about 20 times as likely with the wave. A score of $-3$ favours noise by the same factor.
 
-\begin{equation}\ln B=\ln p(\mathbf{y}_{\rm G}\mid D_{\rm disc},S)-\ln p(\mathbf{y}_{\rm G}\mid D_{\rm disc},D).\end{equation}
+We generated 1,000 red-noise records for each candidate at the actual Gaia visit times to calculate $p$. We then added the predicted wave in a second set of simulations. An object was testable if at least half of these trials reached $p<0.05$. This decision used observation times and errors without seeing the measured brightness.
 
-A positive score favours the model with a repeating wave. A negative score favours red noise alone. At $\ln B$ = 3, the observed measurements are about 20 times as likely under the model with the wave.
+\textbf{Calibrating false alarms.} We repeated the whole procedure on 13,400 simulated objects whose discovery records looked at least as periodic as the real ones despite containing only red noise. The false-alarm rate was 5.6\%. We used its upper 95\% bound, 5.96\%, to avoid understating the number of chance successes. A different noise model gave 5.1\% for PTF.
 
-\subsubsection*{How often could chance produce that score?}
-
-For each candidate, we simulated 1,000 sets of Gaia measurements under model D at the actual DR4 observation times. Using the original light curve in each forecast accounts for how the candidate was selected. The $p$-value is the fraction of red-noise simulations that scored at least as high as the real observations.
-
-We then simulated data with the wave included (model S). The fraction reaching $p<0.05$ measures our chance of detecting the predicted signal, or statistical power. A candidate was testable if its power was at least 50\%. Only Gaia's observation times and uncertainties entered this decision. We kept the brightness measurements out of it.
-
-\subsubsection*{Checking the false-positive rate}
-
-Treating fitted settings as exact can make $p$-values slightly too small. Before release, we simulated 13,400 candidates with red noise alone, following the main sample's observing schedules. Each simulated light curve had to look at least as periodic as its real counterpart at the published period. We refitted all the settings and repeated the scoring.
-
-The false-positive rate was 5.6\% ($r_0$ = 0.056), slightly above the nominal 5\%. Its 95\% upper bound was 0.0596, or 0.060 rounded. A different red-noise model with a steeper spectrum, a damped harmonic oscillator, gave $r_0$ = 0.051 for the PTF sample.
-
-\subsubsection*{What counted as evidence?}
-
-\textbf{H1. Did more candidates pass than expected?} With $n$ testable candidates and a false-positive rate $r$, we expect $nr$ passes on average. We set $r$ to the larger of 0.05 and the 95\% upper bound on $r_0$, giving 0.0596. We required a one-sided binomial probability below 0.01 of seeing at least the observed count $k$ under red noise alone.
-
-\textbf{H2. Did any individual candidate qualify as a detection?} We required both $\ln B$ > 3 and $q<0.05$. We calculated $q$-values using the Benjamini--Hochberg procedure, which accounts for the number of candidates tested and limits the expected share of false detections among those we report.
-
-\textbf{H3. How many forecasts were reliable?} We used a mixture of each candidate's simulated score distributions with and without a cycle to estimate the fraction $f$ whose forecasts carried over to Gaia. We report the 95\% upper credible limit on $f$.
-
-\textbf{H4. Did the timing of the predicted peaks matter?} For candidates passing H2, we shifted the wave in time 200 times while keeping its period fixed. To pass H4, the original forecast had to score higher than at least 95\% of those alternatives.
-
-Before release, we ran the full analysis on mock Gaia data. It retained the red-noise explanation ($H_0$) when we generated the data with model D and rejected it when we used model S.
+\textbf{Four planned tests.} For the group (H1), we asked how often chance would give at least the observed number of passes. We required a binomial probability below 0.01. For one object (H2), we required $\ln B>3$ and $q<0.05$ after the Benjamini--Hochberg adjustment for multiple tests. To estimate $f$ (H3), we mixed the simulated score distributions with and without waves. Finally, for each H2 detection we shifted the peak timing 200 times (H4). The original prediction had to beat at least 95\% of those alternatives. For example, a correct period alone would be poor evidence if a forecast shifted by half a cycle did just as well. Such a shift would put the predicted peaks where the troughs used to be.
 
 \section{Results}
 
-\subsubsection*{The main sample}
+\textbf{Main sample.} Gaia visited each object at least five times (median 27). Of the 61 testable objects, 4 of 31 from PTF and 0 of 30 from CRTS passed the first screen. The expected count was $61\times0.0596=3.64$. The chance of at least four was 0.50, well above our 0.01 cutoff. For 35 objects, the score was below $-3$. The median was $-4.0$ (Figure~\ref{fig:lnb}). The median estimate of $f$ was 0.05, with a 95\% upper credible limit of 0.11.
 
-All 67 quasars had at least five Gaia visits during the test window. The median was 27 visits, and 61 quasars met our testability rule.
+Only C16\_002 scored above 3. Its $p=0.001$ became $q=0.061$ after adjustment, so no main candidate qualified for the timing test. Its published period of 443.1 days gave a score of 5.5. Substituting another object's 292.6 days improved the score to 12.7. This is why even a high score needs a check on the period itself.
 
-Four of the 61 reached $p<0.05$. Under red noise alone, we expected $61\times0.0596=3.6356$, or about 3.6. We would see four or more in about half of such studies by chance (binomial probability 0.50). This was well above the H1 cutoff of 0.01.
+\textbf{Checks.} In simulations with a real wave, the median recovery rates were 91\% for PTF and 77\% for CRTS. The five variants in Table~\ref{tab:runs} gave upper limits of 8--14\%. None changed the group decision. Swapping periods gave five passes in 41 testable cases.
 
-For 35 of the 61 quasars, the score was below $-3$. In each of those cases, Gaia's measurements were more than 20 times as likely under red noise alone. The median score was $-4.0$ (Figure~\ref{fig:lnb}, left).
+\textbf{Other samples.} Only 10 of 85 gap objects were testable and one passed. With substitute PTF data, 12 of 36 passed against 2.1 expected. G15\_035 and G15\_037 passed H2 but beat only 79\% and 80\% of shifted forecasts. Neither reached 95\%. Combining both samples as planned gave 16 of 97 passes (probability $2\times10^{-4}$), driven by the substitute records.
 
-All four candidates with $p<0.05$ came from PTF. That gave 4 of 31 testable PTF candidates (binomial probability 0.11) and 0 of 30 testable CRTS candidates. Only C16\_002 scored above 3. Its score was 5.5 and its $p$-value was 0.001, but its adjusted $q$-value was 0.061, above our cutoff of 0.05. No candidate passed H2, so none qualified for the H4 timing check.
-
-Our estimate of $f$ had a median of 0.05 and a 95\% upper credible limit of 0.11 (Figure~\ref{fig:lnb}, right). Under our model, this means a 95\% probability that fewer than 11\% of the testable candidates followed the predicted cycles.
-
-\subsubsection*{What happened when we swapped periods?}
-
-We expected the forecasts to lose any advantage when each quasar received another quasar's period. After the swap, 41 candidates were testable. Five reached $p<0.05$, compared with 2.4 expected by chance (binomial probability 0.10). The count did not fall below the original four, although the number of testable candidates also changed.
-
-C16\_002 illustrates why this check matters. Its published period was 443.1 days, which gave a score of 5.5. With another quasar's period of 292.6 days, its score rose to 12.7 ($q=0.04$). A repeating wave helped predict this quasar's brightness, but the published period had no clear advantage.
-
-\subsubsection*{Could the test pick up a real signal?}
-
-We added known repeating signals to simulated data at the actual Gaia observation times. The median recovery rate at $p<0.05$ was 91\% for PTF candidates and 77\% for CRTS candidates. Before release, our simulated observing schedule gave very similar estimates of 91\% and 76\%, respectively.
-
-We repeated the main analysis five ways (Table~\ref{tab:runs}). Using only observations after 28 May 2017 gave 4 of 48 candidates with $p<0.05$ (binomial probability 0.32). Treating each Gaia observation separately gave 4 of 62 (0.51). Averaging over a range of possible periods gave 6 of 59 (0.14). Allowing a wider range of amplitudes gave 4 of 59 (0.47). Using Gaia's original flux uncertainties gave 4 of 62 (0.51).
-
-Across these five checks, the 95\% upper limit on $f$ ranged from 0.08 to 0.14. None of the checks gave us enough evidence to reject red noise alone.
-
-\subsubsection*{The two secondary groups}
-
-Only 10 of the 85 quasars in the gap group were testable. One reached $p<0.05$, compared with 0.6 expected by chance (binomial probability 0.46). With so few testable quasars, this group tells us little about how common stable cycles might be.
-
-Of the 41 CRTS candidates with PTF-based forecasts, 40 had at least five Gaia visits and 36 were testable. Twelve reached $p<0.05$, compared with 2.1 expected at the common rate of 0.0596 (Table~\ref{tab:runs}, binomial probability $6\times10^{-7}$). Our separate pre-release calibration for this group gave a false-positive rate of 0.063.
-
-Two candidates, G15\_035 and G15\_037, passed both thresholds for individual detections. But their original forecasts beat only 79\% and 80\% of the forecasts with shifted timing, respectively. Both fell short of the 95\% required by H4.
-
-We also tried periods 10\% shorter and 10\% longer than the published value $P$. For G15\_035, the scores at $0.9P$, $P$ and $1.1P$ were $-7.2$, 3.3 and 6.4. For G15\_037, they were 1.5, 3.9 and 4.0. Both scored higher with the longer period, although the difference was small for G15\_037.
-
-\subsubsection*{Two exploratory checks outside the original plan}
-
-First, we swapped periods within this group. Even then, 11 of 34 testable quasars reached $p<0.05$ (binomial probability $3\times10^{-6}$). This check was limited because 80\% of periods fell between 1,160 and 1,960 days, so many swaps made little difference.
-
-Second, we tested 15 main-sample CRTS candidates that also had PTF data. Using CRTS, none reached $p<0.05$. With PTF alone (median 17 nights), 14 were testable and 4 passed. The difference is suggestive, but the sample was small (exact paired test, probability 0.13).
-
-In a pre-registered secondary analysis, we combined the main sample with the 41 CRTS candidates whose forecasts came from PTF data. Of 97 testable candidates, 16 reached $p<0.05$ (binomial probability $2\times10^{-4}$). The excess over chance came from the secondary group.
+Two unplanned checks raised doubts about the excess. Swapping periods still gave 11 of 34 passes, although 80\% of periods clustered between 1,160 and 1,960 days. Among 15 main CRTS candidates also observed by PTF, none passed with CRTS data, but four of 14 testable objects passed with PTF data. The paired comparison was inconclusive (probability 0.13).
 
 \begin{deluxetable*}{lrrrrr}
 \tablecaption{Candidates with $p<0.05$ in each analysis\label{tab:runs}}
@@ -248,37 +125,15 @@ its 95\% upper credible limit.\label{fig:lnb}}
 
 \section{Discussion}
 
-\subsubsection*{What the main result means}
+The most puzzling result came from the substitute records. The typical PTF record contained 36 nights over 4.3 years, shorter than the median proposed cycle of 4.6 years. A wave can fit one broad rise or fall without pinning down the next peak. More nights alone did not resolve this: 7 of 18 passed below or at the median number of nights and 5 of 18 above it.
 
-The published cycles generally made the forecasts worse. Even the strongest individual candidate scored better with another quasar's period.
+Could the wrong noise model explain the excess? The original simulation gave a 6.3\% false-alarm rate for this group. In exploratory checks a steeper noise spectrum gave 9.3\%, and increasing the damping time threefold to tenfold gave 7.3--7.7\%. None approached the observed 33\%. We still do not know why these objects passed so often.
 
-These findings agree with the ZTF reassessment by \citet{Foustoul2025} and the comparison of Gaia DR3 forecasts with later ZTF data by \citet{ElBadry2026}. We used ground-based observations to predict what Gaia would see and published our predictions before Gaia released the measurements.
-
-If all the original candidates were close black hole pairs of the proposed kind, they would produce a stronger gravitational-wave background than observations suggest \citep{Sesana2018,NANOGrav2023}. A small fraction of reliable cycles is consistent with that finding.
-
-\subsubsection*{Why the secondary group needs caution}
-
-For these 41 CRTS quasars, the median PTF record covered 36 nights over 4.3 years. The median published cycle lasted 4.6 years. With less than a full cycle, the size and timing of a wave are hard to pin down. A wave can then follow a slow rise or fall in the Gaia data even when its period is wrong.
-
-The number of observing nights alone did not explain the result. Among candidates with at most the median number of nights, 7 of 18 reached $p<0.05$. Among those with more nights, 5 of 18 did.
-
-We also tested whether different kinds of red noise could reproduce the observed rate of 0.33. The original damped random walk gave 0.063. In exploratory simulations, a steeper red-noise spectrum gave 0.093. Making the true damping time 3 to 10 times longer than the fitted value gave rates of 0.073 to 0.077. All fell well short of the observed rate.
-
-We still do not know what caused the excess. The models may miss some features of how quasars vary \citep{Vaughan2016}, or the answer may lie in the PTF measurements. This matters for the main sample too, since all four candidates that reached $p<0.05$ came from PTF. Their number, however, was consistent with chance.
-
-\subsubsection*{Limits of the study}
-
-A real black hole pair might produce a more complicated pattern than a sine wave, or its peaks might drift over time \citep{Lin2026}. Our test would struggle to identify those signals, especially when a cycle lasts longer than Gaia's observing window.
-
-Our main result rests on 30 testable CRTS and 31 testable PTF candidates. Only 34 of the 111 CRTS candidates had original records available to us. We cannot assume the other 77 would give the same result.
+The main result agrees with earlier follow-up studies \citep{Foustoul2025,ElBadry2026}. It applies only to the records we recovered and to waves that keep their timing. A real binary with drifting peaks or a more complex signal could escape this test \citep{Lin2026}.
 
 \section{Conclusions}
 
-The published cycles did not improve predictions for the main sample. Four of 61 testable quasars reached $p<0.05$, close to the 3.6 expected by chance. None passed the individual detection rule. All five variations of the analysis gave the same answer.
-
-We estimate, with 95\% credibility, that fewer than 11\% of the testable quasars followed the predicted cycles. Our result leaves open how many of these quasars contain two black holes.
-
-In the secondary CRTS group, 12 of 36 passed with their own periods and 11 of 34 passed with swapped periods. Both leading candidates failed the timing check. The excess remains unexplained. When the original observations cover less than a full cycle, a good forecast alone tells us little about whether the period is right.
+A reliable cycle should tell us when to look. In the main sample the forecasts did no better overall than red noise. In the substitute sample nearly as many objects passed with the wrong periods. Longer independent records covering several predicted peaks would help distinguish a clock from a chance run of bright nights.
 
 \section*{Acknowledgements}
 
